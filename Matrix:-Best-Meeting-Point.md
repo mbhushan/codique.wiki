@@ -19,11 +19,11 @@ The point (0,2) is an ideal meeting point, as the total travel distance of 2+2+2
 Find the x and y coordinates of all people in the group and get the x-axis median and y-axis median say a & b respectively.
 Now get the manhattan distance from each person (Xi, Yi) to (a,b) points, which will be the required min distance.
 
-
+>
 * Time Complexity: O(n^2)
 * Space Complexity: O(n^2)
 
 #### Working Solution:
-[BestMeetingPoint.java](codique/matrix_BestMeetingPoint/src/matrix_BestMeetingPoint/BestMeetingPoint.java)
+[BestMeetingPoint.java](https://github.com/mbhushan/codique/blob/master/matrix_BestMeetingPoint/src/matrix_BestMeetingPoint/BestMeetingPoint.java)
 
 ###### *Send me a pull request if you feel this solution can be improved further.*
