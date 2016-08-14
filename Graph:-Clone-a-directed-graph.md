@@ -6,8 +6,8 @@ Do a breadth first search of the input graph and while cloning individual graph 
 
 Here is the guts of the logic:
 
-`
-public GraphNode cloneGraph(GraphNode node) {
+`	
+	public GraphNode cloneGraph(GraphNode node) {
 		//Graph newGraph = new Graph(this.vertices);
 		//int start = 1;
 		Queue<GraphNode> queue = new LinkedList<GraphNode>();
@@ -57,4 +57,5 @@ public GraphNode cloneGraph(GraphNode node) {
 		
 		return hmap.get(node);
 	}
+}
 `
