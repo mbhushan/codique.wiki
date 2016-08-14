@@ -30,3 +30,11 @@ After running your function, the 2D grid should be:
  1  -1   2  -1
 >
  0  -1   3   4
+
+### High Level Approach:
+From each gate recursively update the minimum distances of the room.
+
+#### Working Solution:
+[WallAndGates.java](https://github.com/mbhushan/codique/blob/master/matrix_WallAndGates/src/com/manib/matrix/WallAndGates.java)
+
+###### *Send me a pull request if you feel this solution can be improved further.*
