@@ -21,7 +21,8 @@ First approach is checking all the possible arrangements to fit a set of task in
 
 
 ### High Level Approach 2 (Dynamic Programming):   
-Second approach is based on the observation that this problem can be reduced to a bin packing problem. 
+Second approach is based on the observation that this problem can be reduced to a bin packing problem.    
+
 a. Sort the servers in decreasing order of their capacity.   
 b. Pick the first server (S0) and check how many tasks in can accomodate, its akin to knapsack problem where you tasks required capacity is its both weight and value T1(wi, vi). Lets call these set of tasks S.   
 c. Now repeat steps (b.) with S1 and (T - S) ie how many of the remaining tasks can be allotted to S1.   
