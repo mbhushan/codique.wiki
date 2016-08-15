@@ -23,6 +23,6 @@ Result: min(dp[n - 1][R], dp[n - 1][B], dp[n - 1][G]);
 * Space Complexity: O(row * col)
 
 #### Working Solution:
-[PaintHouse1.java]()
+[PaintHouse1.java](https://github.com/mbhushan/codique/blob/master/matrix_PaintHouse1/src/com/manib/matrix/PaintHouse1.java)
 
 ###### *Send me a pull request if you feel this solution can be improved further.*
