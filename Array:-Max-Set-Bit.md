@@ -22,9 +22,20 @@ Sample Input:
 1 0 0 1 0 0 1 0   
 
 Sample Output:   
-6   
-
-Explanation: 
-
+6      
+>
 We can get a maximum of 6 ones in the given binary array by performing either of the following operations: 
 Flip [1, 5] ==> 1 1 1 0 1 1 1 0
+
+### High Level Approach:
+Lets use a modified [Kadane's implementation](https://en.wikipedia.org/wiki/Maximum_subarray_problem) where we check for the maximum negative sum. To check for maximum negative sum we treat all 0 bits as -1.
+
+
+
+> * Time Complexity: O(n)
+> * Space Complexity: O(1)
+
+#### Working Solution:
+[MaxSetBits.java](https://github.com/mbhushan/codique/blob/master/Array_MaxSetBits/src/com/manib/bits/MaxSetBits.java)
+
+###### *Send me a pull request if you feel this solution can be improved further.*
