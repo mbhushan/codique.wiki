@@ -15,7 +15,30 @@
 Input:Digit string "23" 
 Output: ["ad", "ae", "af", "bd", "be", "bf", "cd", "ce", "cf"].
 ```
-
+```
+	public void letterCombinations(int [] A) {
+		int index = 0;
+		StringBuffer sb = new StringBuffer();
+		letterCombination(A, index, sb);
+	}
+	
+	private void letterCombination(int [] A, int index, StringBuffer sb) {
+		if (index == A.length) {
+			if (sb.length() == A.length) {
+				System.out.print(sb.toString() + " ");
+			}
+		}
+		for (int i=index; i<A.length; i++) {
+			String str = map.get(A[i]);
+			char [] chArr = str.toCharArray();
+			for (int j=0; j<chArr.length; j++) {
+				sb.append(chArr[j]);
+				letterCombination(A, i+1, sb);
+				sb.deleteCharAt(sb.length()-1);
+			}
+		}
+	}
+```
 #### (6). Consider a coding system for alphabets to integers where ‘a’ is represented as 1, ‘b’ as 2, .. ‘z’ as          26. Given an array of digits (1 to 9) as input, write a function that prints all valid interpretations of input array.    
 ```
 Examples:
