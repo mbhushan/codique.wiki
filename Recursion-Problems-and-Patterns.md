@@ -1,6 +1,43 @@
 ### RECURSION!!
 
-1. Given an array of strings, find if the given strings can be chained to form a circle. 
+(2). Find all the valid combinations of list of characters.   
+```
+Input: [a, b, c]
+Output:
+[a]
+[a, b]
+[a, b, c]
+[a, c]
+[b]
+[b, c]
+[c]
+```
+
+
+```
+public void printCombinations(char [] input) {
+		int index = 0;
+		List<Character> list = new ArrayList<Character>();
+		printCombinationUtil(input, index, list);
+	}
+	
+	private void printCombinationUtil(char [] input, int index, List<Character> list) {
+		if (list.size() > 0) {
+			System.out.println(list.toString());
+		}
+		
+		for (int i=index; i<input.length; i++) {
+			if (i != index && input[i] == input[i-1]) {
+				continue;
+			}
+			list.add(input[i]);
+			printCombinationUtil(input, i+1, list);
+			list.remove(list.size()-1);
+		}
+	}
+```
+
+(1). Given an array of strings, find if the given strings can be chained to form a circle. 
 A string X can be put before another string Y in circle if the last character of X is same as first character of Y
 
 >    
@@ -36,3 +73,4 @@ public boolean wordCircle(String [] words) {
 		return false;
 	}
 ```
+
