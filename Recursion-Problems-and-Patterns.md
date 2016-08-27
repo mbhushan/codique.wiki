@@ -1,5 +1,12 @@
 ### RECURSION - The Divine Force!!
 
+
+#### (5). Generate all combination which prints star in place of absent characters.
+```
+Input:
+Output: {a,b,c};
+```
+
 #### (4). Find all the combination of size K from a list of numbers, duplicates allowed.
 
 ```
