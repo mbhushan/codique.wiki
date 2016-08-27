@@ -1,6 +1,6 @@
 ### RECURSION!!
 
-(2). Find all the valid combinations of list of characters.   
+#### (2). Find all the valid combinations of list of characters.   
 ```
 Input: [a, b, c]
 Output:
@@ -38,7 +38,7 @@ public void printCombinations(char [] input) {
 ```
 
 
-(1). Given an array of strings, find if the given strings can be chained to form a circle. 
+#### (1). Given an array of strings, find if the given strings can be chained to form a circle. 
 A string X can be put before another string Y in circle if the last character of X is same as first character of Y
 
 >    
