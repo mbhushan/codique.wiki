@@ -3,8 +3,40 @@
 
 #### (5). Generate all combination which prints star in place of absent characters.
 ```
-Input:
-Output: {a,b,c};
+Input: {a,b,c};
+Output: 
+* * * 
+a * * 
+a b * 
+a b c 
+a * c 
+* b * 
+* b c 
+* * c 
+```
+```
+	public void printCombination(char[] A) {
+		int index = 0;
+		boolean[] result = new boolean[A.length];
+		printCombinationUtil(A, index, result);
+	}
+
+	private void printCombinationUtil(char[] A, int index, boolean[] result) {
+		for (int i = 0; i < result.length; i++) {
+			if (result[i]) {
+				System.out.print(A[i] + " ");
+			} else {
+				System.out.print("* ");
+			}
+		}
+		System.out.println();
+
+		for (int i = index; i < A.length; i++) {
+			result[i] = true;
+			printCombinationUtil(A, i + 1, result);
+			result[i] = false;
+		}
+	}
 ```
 
 #### (4). Find all the combination of size K from a list of numbers, duplicates allowed.
@@ -151,4 +183,3 @@ public boolean wordCircle(String [] words) {
 		return false;
 	}
 ```
-
