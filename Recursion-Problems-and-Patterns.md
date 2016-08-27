@@ -1,5 +1,20 @@
 ### RECURSION - The Divine Force!!
 
+#### (7). Letter Combinations of a Phone Number. Given a digit string, return all possible letter combinations that the number could represent. A mapping of digit to letters (just like on the telephone buttons) is given.    
+```
+    map.put(2, "abc");
+    map.put(3, "def");
+    map.put(4, "ghi");
+    map.put(5, "jkl");
+    map.put(6, "mno");
+    map.put(7, "pqrs");
+    map.put(8, "tuv");
+    map.put(9, "wxyz");
+    map.put(0, "");
+Input:Digit string "23" 
+Output: ["ad", "ae", "af", "bd", "be", "bf", "cd", "ce", "cf"].
+```
+
 #### (6). Consider a coding system for alphabets to integers where ‘a’ is represented as 1, ‘b’ as 2, .. ‘z’ as          26. Given an array of digits (1 to 9) as input, write a function that prints all valid interpretations of input array.    
 ```
 Examples:
