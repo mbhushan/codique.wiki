@@ -1,5 +1,40 @@
 ### RECURSION!!
 
+#### (3). Find all the combination of size K from a list of numbers.
+```
+Input: {1,2,3,4}
+Output:
+[1, 2]
+[1, 3]
+[1, 4]
+[2, 3]
+[2, 4]
+[3, 4]
+```
+```
+public void printCombination(int [] A, int k) {
+		int index = 0;
+		List<Integer> list = new ArrayList<Integer>();
+		printCombinationUtil(A, k, index, list);
+	}
+	
+	private void printCombinationUtil(int [] A, int k, int index, List<Integer> list) {
+		if (list.size() == k) {
+			System.out.println(list.toString());
+		}
+		if (index >= A.length) {
+			return;
+		}
+		
+		for (int i=index; i<A.length; i++) {
+			//if (i != index && A[i] == A[i-1]) continue;
+			list.add(A[i]);
+			printCombinationUtil(A, k, i+1, list);
+			list.remove(list.size()-1);
+		}
+	}
+```
+
 #### (2). Find all the valid combinations of list of characters.   
 ```
 Input: [a, b, c]
