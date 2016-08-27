@@ -15,6 +15,34 @@ Input: {9, 1, 8}
 Output: {"iah", "ir"} 
 [2 interpretations: iah(9,1,8), ir(9,18)]
 ```
+```
+	public int countInterpretations(int []A) {
+		int index = 0;
+		StringBuffer sb = new StringBuffer();
+		return countInterpretations(A, index, sb);
+	}
+	
+	private int countInterpretations(int [] A, int index, StringBuffer sb) {
+		if (index >= A.length) {
+			System.out.print(sb.toString() + " ");
+			return 1;
+		}
+		
+		int count = 0;
+		sb.append(hmap.get(A[index]));
+		count += countInterpretations(A, index+1, sb);
+		sb.deleteCharAt(sb.length()-1);
+		if (index+1 < A.length) {
+			int num = A[index]*10 + A[index+1];
+			if (num > 9 && num < 27) {
+				sb.append(hmap.get(num));
+				count += countInterpretations(A, index+2, sb);
+				sb.deleteCharAt(sb.length()-1);
+			}
+		}
+		return count;
+	}
+```
 
 #### (5). Generate all combination which prints star in place of absent characters.
 ```
