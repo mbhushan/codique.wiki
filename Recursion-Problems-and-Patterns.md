@@ -1,5 +1,56 @@
 ### RECURSION - The Divine Force!!
 
+#### (14). Generate all permutations of string in lexicographically sorted order where repetitions of character is possible in string.   
+```
+Input: [a, b, c]
+Output:
+[a, a, a]
+[a, a, b]
+[a, a, c]
+[a, b, a]
+[a, b, b]
+[a, b, c]
+[a, c, a]
+[a, c, b]
+[a, c, c]
+[b, a, a]
+[b, a, b]
+[b, a, c]
+[b, b, a]
+[b, b, b]
+[b, b, c]
+[b, c, a]
+[b, c, b]
+[b, c, c]
+[c, a, a]
+[c, a, b]
+[c, a, c]
+[c, b, a]
+[c, b, b]
+[c, b, c]
+[c, c, a]
+[c, c, b]
+[c, c, c]
+```
+```
+	public void permute(char [] A) {
+		char [] data = new char[A.length];
+		int index = 0;
+		permute(A, index, data);
+	}
+	
+	private void permute(char [] A, int index, char [] data) {
+		if (index >= A.length) {
+			System.out.println(Arrays.toString(data));
+			return;
+		}
+		
+		for (int i=0; i<A.length; i++) {
+			data[index] = A[i];
+			permute(A, index+1, data);
+		}
+	}
+```
 #### (13). Find all permutation of a string in lexicographically sorted order.
 ```
 Input:  {"abc"};
