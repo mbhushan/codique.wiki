@@ -1,5 +1,43 @@
 ### RECURSION - The Divine Force!!
 
+#### (15). Given two strings, generate all interleavings of these strings.
+```
+Input: 
+A = [to]
+B = [my]
+
+Output:
+[t, o, m, y]
+[t, m, o, y]
+[t, m, y, o]
+[m, t, o, y]
+[m, t, y, o]
+[m, y, t, o]
+```
+```
+	public void interleave(String A, String B) {
+		int i=0, j=0, index=0;
+		char [] data = new char[A.length() + B.length()];
+		interleave(A.toCharArray(), i, B.toCharArray(), j, index, data);
+	}
+	
+	private void interleave(char [] A, int i, char [] B, int j, int index, char [] data) {
+		if (index == data.length) {
+			System.out.println(Arrays.toString(data));
+			return;
+		}
+		
+		if (i < A.length) {
+			data[index] = A[i];
+			interleave(A, i+1, B, j, index+1, data);
+		}
+		
+		if (j < B.length) {
+			data[index] = B[j];
+			interleave(A, i, B, j+1, index+1, data);
+		}
+	}
+```
 #### (14). Generate all permutations of string in lexicographically sorted order where repetitions of character is possible in string.   
 ```
 Input: [a, b, c]
