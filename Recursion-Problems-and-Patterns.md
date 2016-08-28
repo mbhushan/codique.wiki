@@ -1,4 +1,11 @@
 ### RECURSION - The Divine Force!!
+
+#### (11). Print all possible paths from top left to bottom right of a mXn matrix
+The problem is to print all the possible paths from top left to bottom right of a mXn matrix with the constraints that from each cell you can either move only to right or down.
+```
+The algorithm is a simple recursive algorithm, from each cell first print all paths by 
+going down and then print all paths by going right. Do this recursively for each cell encountered.
+```
 #### (10). Check if edit distance between two strings is one
 ```
 An edit between two strings is one of the following changes.
