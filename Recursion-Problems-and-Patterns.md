@@ -1,5 +1,39 @@
 ### RECURSION - The Divine Force!!
 
+#### (13). Find all permutation of a string in lexicographically sorted order.
+```
+Input:  {"abc"};
+Output:
+[abc, acb, bac, bca, cab, cba]
+```
+```
+	public void printPerms(char [] input) {
+		int index = 0;
+		List<String> perms = new ArrayList<String>();
+		permute(input, index, perms);
+		
+		Collections.sort(perms);
+		System.out.println(perms.toString());
+	}
+	
+	private void permute(char [] input, int index, List<String> perms) {
+		if (index == input.length) {
+			perms.add(new String(input));
+			System.out.println(Arrays.toString(input));
+		}
+		
+		for (int i=index; i<input.length; i++) {
+			char ch = input[i];
+			input[i] = input[index];
+			input[index] = ch;
+			permute(input, index+1, perms);
+			ch = input[i];
+			input[i] = input[index];
+			input[index] = ch;
+			
+		}
+	}
+```
 #### (12). Print array in tree fashion 
 ```
 Custom Tree Problem
