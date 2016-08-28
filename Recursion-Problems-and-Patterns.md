@@ -1,5 +1,69 @@
 ### RECURSION - The Divine Force!!
 
+#### (8). Minimum edits required to generate reverse polish notation
+```
+Imagine x is an operand and * is a binary operator. We say a string of x and * follows Reverse Polish notation if it is a postfix notation. 
+
+For example strings xx*, x, and xx*xx** follow Reverse Polish notation. 
+
+Given a string of x and *, how many insert, delete, and replace operations are needed to make the string follow the RPN. 
+
+For example, xx* need 0 operation to follow RPN since it already follows RPN. 
+x*x needs two operations to become xx* which follows RPN. 
+*xx* needs one operation to become xx* which follows RPN. 
+```
+```
+	public int minEdits(String input) {
+		if (input == null || input.length() < 1) {
+			return 0;
+		}
+		
+		char [] A = input.toCharArray();
+		int index = 0;
+		int xCount = 0;
+		return minEdits(A, index, xCount);
+	}
+	
+	private int minEdits(char [] A, int index, int xCount) {
+		if (index == A.length) {
+			return (xCount == 1) ? 0: Integer.MAX_VALUE;
+		}
+		
+		if (A[index] == 'x') {
+			//we can use the x as it is, delete it or replace it with *
+			//a. using as it is
+			int v1 = minEdits(A, index+1, xCount+1);
+			
+			//b. deleting it
+			int v2 = Integer.MAX_VALUE;
+			if (xCount > 1) {
+				v2 = minEdits(A, index+1, xCount-1);
+				v2 = (v2 != Integer.MAX_VALUE) ? v2+1: Integer.MAX_VALUE;
+			}
+			
+			//c. replace it with *
+			int v3 = minEdits(A, index+1, xCount);
+			v3 = (v3 != Integer.MAX_VALUE) ? v3+1: Integer.MAX_VALUE;
+			
+			return Math.min(v1, Math.min(v2, v3));
+			
+		} else {
+			//if its * then we can reduce 2 x to 1 x, delete it or replace with x
+			int v0 = Integer.MAX_VALUE;
+			if (xCount >= 2) {
+				v0 =  minEdits(A, index+1, xCount-1);
+				//v0 = (v0 != Integer.MAX_VALUE) ? v0 +1: Integer.MAX_VALUE;
+			}  
+			int v1 = minEdits(A, index+1, xCount);
+			v1 = (v1 != Integer.MAX_VALUE) ? v1 +1: Integer.MAX_VALUE;
+			
+			int v2 = minEdits(A, index+1, xCount+1);
+			v2 = (v2 != Integer.MAX_VALUE) ? v2+1: Integer.MAX_VALUE;
+			
+			return Math.min(v0, Math.min(v1, v2));
+		}
+	}
+```
 #### (7). Letter Combinations of a Phone Number. Given a digit string, return all possible letter combinations that the number could represent. A mapping of digit to letters (just like on the telephone buttons) is given.    
 ``` 
     map.put(2, "abc");
