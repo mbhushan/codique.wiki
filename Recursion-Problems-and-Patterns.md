@@ -1,5 +1,8 @@
 ### RECURSION - The Divine Force!!
 
+#### (9). Given nxn board place n queen on this board so that they dont attack each other. One solution is to find any placement of queens which do not attack each other. Other solution is to find all placements of queen on the board.    
+
+
 #### (8). Minimum edits required to generate reverse polish notation
 ```
 Imagine x is an operand and * is a binary operator. We say a string     
