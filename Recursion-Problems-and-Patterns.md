@@ -11,6 +11,38 @@ Output:
  [2,3,5],
  [5,5]]
 ```
+```
+	public void combinationSum(int [] A, int target) {
+		int sum = 0;
+		int index = 0;
+		List<Integer> result = new ArrayList<Integer>();
+		combinationSum(A, target, index, sum, result);
+	}
+	
+	private void combinationSum(int [] A, int target, int index, int sum, List<Integer> result) {
+		if (sum == target) {
+			System.out.println(result.toString());
+			return;
+		}
+		
+		if (index >= A.length) {
+			return;
+		}
+		
+		if (sum > target) {
+			return;
+		}
+	
+		if (sum < target) {
+			sum += A[index];
+			result.add(A[index]);
+			combinationSum(A, target, index, sum, result);
+			sum -= A[index];
+			result.remove(result.size()-1);
+			combinationSum(A, target, index+1, sum, result);
+		}
+	}
+```
 
 #### (16). Shuffle a character array so that no two repeated characters are together. 
 ```
