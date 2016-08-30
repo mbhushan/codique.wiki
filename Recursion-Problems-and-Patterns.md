@@ -1,5 +1,32 @@
 ### RECURSION - The Divine Force!!
 
+#### (18). Given a List of List of Strings. Print cartesian product of List.
+```
+Input -> {"Hello", "World"} , {"Game"}, {"Go","Home"}
+Output:
+[Hello, Game, Go]
+[Hello, Game, Home]
+[World, Game, Go]
+[World, Game, Home]
+```
+```
+	private void cartesian(ArrayList<ArrayList<String>> list, int size, int index, List<String> result) {
+		if (result.size() == list.size()) {
+			System.out.println(result.toString());
+			return ;
+		}
+
+		ArrayList<String> currList = list.get(index);
+		int len = currList.size();
+		for (int j = 0; j < len; j++) {
+			result.add(currList.get(j));
+			cartesian(list, size, index + 1, result);
+			result.remove(result.size() - 1);
+		}
+
+	}
+```
+
 #### (17). Given an input and total, print all combinations with repetitions in this input which sums to given total.
 ```
 Input - {2,3,5}
