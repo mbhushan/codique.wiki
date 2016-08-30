@@ -1,5 +1,17 @@
 ### RECURSION - The Divine Force!!
 
+#### (17). Given an input and total, print all combinations with repetitions in this input which sums to given total.
+```
+Input - {2,3,5}
+Total - 10
+
+Output:
+ [2,2,2,2,2],
+ [2,2,3,3],
+ [2,3,5],
+ [5,5]]
+```
+
 #### (16). Shuffle a character array so that no two repeated characters are together. 
 ```
 Do regular permutation with repetition with additional constraint of keeping duplicates    
