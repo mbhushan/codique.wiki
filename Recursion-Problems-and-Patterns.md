@@ -4,8 +4,54 @@
 ```
 Do regular permutation with repetition with additional constraint of keeping duplicates    
 away from each other.
+Input:
+"aab",
+				"abccc",
+				"aaab"
 
-
+Output:
+[a, b, a]
+++++++++++++++++++++++++++++++++++++++++++
+[c, b, c, a, c]
+[c, b, c, a, c]
+[c, a, c, b, c]
+[c, a, c, b, c]
+[c, b, c, a, c]
+[c, a, c, b, c]
+[c, b, c, a, c]
+[c, a, c, b, c]
+++++++++++++++++++++++++++++++++++++++++++
+++++++++++++++++++++++++++++++++++++++++++
+```
+```
+	public void fancyShuffle(String input) {
+		char [] A = input.toCharArray();
+		int index = 0;
+		fancyShuffle(A, index);
+	}
+	
+	private void fancyShuffle(char [] A, int index) {
+		if (index == A.length) {
+			System.out.println(Arrays.toString(A));
+			return ;
+		}
+		
+		for (int i=index; i<A.length; i++) {
+			if (i != index && A[i] == A[index]) {
+				continue;
+			}
+			if (index > 0 && A[i] == A[index-1]) {
+				continue;
+			}
+			char ch = A[i];
+			A[i] = A[index];
+			A[index] = ch;
+			fancyShuffle(A, index+1);
+			ch = A[i];
+			A[i] = A[index];
+			A[index] = ch;
+		}
+	}
 ```
 
 #### (15). Given two strings, generate all interleavings of these strings.
