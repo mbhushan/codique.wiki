@@ -5,9 +5,9 @@
 Do regular permutation with repetition with additional constraint of keeping duplicates    
 away from each other.
 Input:
-"aab",
-				"abccc",
-				"aaab"
+"aab"
+"abccc"  
+"aaab"   
 
 Output:
 [a, b, a]
