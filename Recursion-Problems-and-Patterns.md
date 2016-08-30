@@ -1,5 +1,13 @@
 ### RECURSION - The Divine Force!!
 
+#### (16). Shuffle a character array so that no two repeated characters are together. 
+```
+Do regular permutation with repetition with additional constraint of keeping duplicates    
+away from each other.
+
+
+```
+
 #### (15). Given two strings, generate all interleavings of these strings.
 ```
 Input: 
