@@ -1,6 +1,7 @@
 #### (8). Minimum Edit Distance.
 ```
-Given two strings A & B and operations edit, delete and add, how many minimum operations would it take to convert string B to string A.
+Given two strings A & B and operations edit, delete and add, how many minimum 
+operations would it take to convert string B to string A.
 ```
 
 ```
