@@ -9,6 +9,23 @@ Another variation of this problem is unbounded knapsack problem where an item ca
 | (4, 5)          | 0 | 1 | 1 | 4 | 5 | 6 | 6 | 9 |
 | (5, 7)          | 0 | 1 | 1 | 4 | 5 | 7 | 8 | 9 |
 ```
+Formula:
+
+i denotes row and j column.
+
+Row would be the list of items. wt(i),val(i)
+Col would be weights from 0 to W (capacity of the bag).
+
+If (wt[i] > j) {
+	T[i][j] = T[i-1][j]
+} else {
+	T[i][j] = Max(
+		T[i-1][j - wt[i]] + val[i],
+		T[i-1][j]
+);
+}
+
+*Time complexity - O(W*total items)
 
 ```
 
