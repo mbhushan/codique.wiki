@@ -14,8 +14,8 @@ if (A[i] == B[j]) {
 }
 
 Example Strings:
-A = COMPUTERS
-B = COMMITER
+A = COMMITER
+B = COMPUTERS
 
 Min Edit Distance (A, B) = 3
 ```
