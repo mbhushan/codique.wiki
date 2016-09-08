@@ -13,7 +13,27 @@ B is a 30 × 5 matrix, and C is a 5 × 60 matrix. Then,
     (AB)C = (10×30×5) + (10×5×60) = 1500 + 3000 = 4500 operations
     A(BC) = (30×5×60) + (10×30×60) = 9000 + 18000 = 27000 operations.
 Clearly the first parenthesization requires less number of operations.
+``` 
+
 ```
+Input:
+int [] M = {2, 3, 6, 4, 5};
+There are 4 matrices of dimensions (2, 3) (3, 6) (6, 4) and (4, 5)
+
+Formula is:
+T[i][j] = Min (
+              T[i][k] + T[k][j] + (M[i] * M[k] * M[j]);
+          );
+```   
+
+|   | 0 | 1  | 2  | 3   |
+|---|---|----|----|-----|
+| 0 | 0 | 36 | 84 | 124 |
+| 1 |   | 0  | 72 | 132 |
+| 2 |   |    | 0  | 120 |
+| 3 |   |    |    | 0   |
+
+
 
 ```
 	public int matrixMulChainCost(int [] M) {
