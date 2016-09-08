@@ -22,7 +22,7 @@ There are 4 matrices of dimensions (2, 3) (3, 6) (6, 4) and (4, 5)
 
 Formula is:
 T[i][j] = Min (
-              T[i][k] + T[k][j] + (M[i] * M[k] * M[j]);
+              T[i][k] + T[k][j] + (M[i] * M[k] * M[j]); //for i+1 <= k < j
           );
 ```   
 
