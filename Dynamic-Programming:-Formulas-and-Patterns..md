@@ -3,10 +3,39 @@
 Given keys and frequency at which these keys are searched, how would you create 
 binary search tree from these keys such that cost of searching is minimum.
 ```
+```
+Input:
+      Keys[] = {10, 12, 16, 21}
+frequency [] = {4, 2, 6, 3}
+
+We take the bottoms up approach here and keep track of the cost of BST of
+len=1 to len=size(A).
+
+T[i][j] = Min (
+              T[i][j],
+              sum + min(T[i][k-1] + T[k+1][j]) for all i <= k <= j
+              //where sum is Sum(freqency[i] .. frequency[j])
+              );
+```
+- T[i][j] = cost(x) means total cost of BST with x as root
+
+| Index     | 0  | 1    | 2     | 3     |
+|-----------|----|------|-------|-------|
+| Keys      | 10 | 12   | 16    | 21    |
+| Frequency | 4  | 2    | 6     | 3     |
+|           |    |      |       |       |
+|           |    |      |       |       |
+| Index     | 0  | 1    | 2     | 3     |
+| 0         | 4  | 8(0) | 20(2) | 26(2) |
+| 1         |    | 2    | 10(2) | 16(2) |
+| 2         |    |      | 6     | 12(2) |
+| 3         |    |      |       | 3     |
 
 
 
 ```
+//Formula and code below:
+
 public int minCost(int [] keys, int [] freq) {
 	int [][] T = new int[keys.length][keys.length];
 		
