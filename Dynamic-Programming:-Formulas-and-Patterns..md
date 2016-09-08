@@ -20,9 +20,9 @@ If (wt[i] > j) {
 	T[i][j] = T[i-1][j]
 } else {
 	T[i][j] = Max(
-		T[i-1][j - wt[i]] + val[i],
-		T[i-1][j]
-);
+		      T[i-1][j - wt[i]] + val[i],
+		      T[i-1][j]
+                  );
 }
 
 *Time complexity - O(W*total items)
