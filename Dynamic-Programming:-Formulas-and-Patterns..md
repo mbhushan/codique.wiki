@@ -1,3 +1,48 @@
+#### (7). Optimal Binary Search Tree.
+```
+Given keys and frequency at which these keys are searched, how would you create 
+binary search tree from these keys such that cost of searching is minimum.
+```
+
+
+
+```
+public int minCost(int [] keys, int [] freq) {
+	int [][] T = new int[keys.length][keys.length];
+		
+	for(int i=0; i < T.length; i++){
+            T[i][i] = freq[i];
+        }
+		
+		for (int L=2; L <= keys.length; L++) {
+			for (int i=0; i<=keys.length-L; i++) {
+				int j = i + L -1;
+				T[i][j] = Integer.MAX_VALUE;
+				int sum = getSum(freq, i, j);
+				for (int k=i; k<=j; k++) {
+					int val = sum + (k-1 < i? 0: T[i][k-1]) + 
+							(k+1 > j ? 0: T[k+1][j]);
+					if (val < T[i][j]) {
+						T[i][j] = val;
+					}
+				}
+			}
+		}
+		
+		return T[0][keys.length-1];
+	}
+
+        private int getSum(int [] freq, int i, int j) {
+		int total = 0;
+		for (int x=i; x<=j; x++) {
+			total += freq[x];
+		}
+		return total;
+	}
+```
+- Time Complexity: O(n^3)
+- Space Complexity: O(n^2)
+
 #### (6). Longest Increasing Subsequence.
 ```
 Find the longest increasing subsequence in an array.
