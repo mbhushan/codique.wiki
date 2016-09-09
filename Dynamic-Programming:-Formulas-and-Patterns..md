@@ -11,6 +11,34 @@ For N = 10 and S = {2, 5, 3, 6},
 there are five solutions: {2,2,2,2,2}, {2,2,3,3}, {2,2,6}, {2,3,5} and {5,5}. 
 So the output should be 5.
 ```
+
+```
+Example:
+coins[] = {2, 3, 4, 5}
+total = 10;
+*** please refer below matrix for trace with DP formula.
+
+Formula:
+j <- column
+coins(i) <- row
+If (j >= coins[i]) {
+    T[i][j] = T[i-1][j] + T[i][j - coins[i]]);
+} else {
+    T[i][j] = T[i-1][j]
+}
+```
+
+|   | 0 | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 |               |
+|---|---|---|---|---|---|---|---|---|---|---|----|---------------|
+| 2 | 1 | 0 | 1 | 0 | 1 | 0 | 1 | 0 | 1 | 0 | 1  |               |
+| 3 | 1 | 0 | 1 | 1 | 1 | 1 | 2 | 1 | 2 | 2 | 2  |               |
+| 4 | 1 | 0 | 1 | 1 | 2 | 1 | 3 | 2 | 4 | 3 | 5  |               |
+| 5 | 1 | 0 | 1 | 1 | 2 | 2 | 3 | 3 | 5 | 5 | 7  | <- Total Ways |
+
+- Time Complexity: O(Total * len(coins))
+- Space Complexity: O(Total * len(coins))
+
+
 #### (9). Longest Palindromic Subsequence.
 ```
 Given a sequence, find the length of the longest palindromic subsequence in it. 
