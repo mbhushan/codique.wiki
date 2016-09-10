@@ -8,6 +8,7 @@ Given certain jobs with start and end time and amount you make on finishing the 
 Formula:
 Jobs [] = {(1,3), (2,5), (4,6), (6,7), (5,8), (7,9)};
 Weights = {5, 6, 5, 4, 11, 2};
+
 for (int i=0; i<jobs.len; i++) {
     for (int j=i+1; j<jobs.len; j++) {
        if (!overlap(jobs[i], jobs[j]) { 
