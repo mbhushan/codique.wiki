@@ -8,6 +8,7 @@ Given a 2D array, find the maximum sum subarray in it. For example, in the follo
 This problem is mainly an extension of Largest Sum Contiguous Subarray for 1D array.
 ```
 ```
+public class MaxRectangleMatrix {
 	public static void main(String[] args) {
 		MaxRectangleMatrix mrm = new MaxRectangleMatrix();
 		
@@ -131,7 +132,9 @@ class KadaneResult {
 	}
 }
 ```
-
+- Time complexity of this algorithm is O(row*col*col)
+- Space complexity of this algorithm is O(row)
+ 
 
 #### (13). Weighted Job Scheduling.
 
