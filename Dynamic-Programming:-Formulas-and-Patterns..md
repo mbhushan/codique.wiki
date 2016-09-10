@@ -19,6 +19,33 @@ length   | 1   2   3   4   5   6   7   8
 --------------------------------------------
 price    | 3   5   8   9  10  17  17  20
 ```
+
+```
+Formula:
+j <- rod length
+len(i) <- rod of len i
+val(i) <- value of rod of len i
+
+if (j >= i) {
+    T[i][j] = Max (
+                    T[i-1][j], T[i][j-len(i)] + val(i);
+                  )
+} else {
+    T[i][j] = T[i-1][j];
+}
+```
+
+| len(price) | 0 | 1 | 2 | 3 | 4  | 5  |               |
+|------------|---|---|---|---|----|----|---------------|
+| 1 (2)      | 0 | 2 | 4 | 6 | 8  | 10 |               |
+| 2 (5)      | 0 | 2 | 5 | 7 | 10 | 12 |               |
+| 3 (7)      | 0 | 2 | 5 | 7 | 10 | 12 |               |
+| 4 (8)      | 0 | 2 | 5 | 7 | 10 | 12 | <- max profit |
+
+- Time Complexity: O(len * size(rods))
+- Space Complexity: O(len * size(rods))
+
+
 #### (11). Egg Dropping.
 ```
 Given some number of floors and some number of eggs, what is the minimum 
