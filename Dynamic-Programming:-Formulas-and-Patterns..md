@@ -11,9 +11,11 @@ j <- floor
 if (i > j) { //eggs > floors
     T[i][j] = T[i-1][j]
 } else {
+    // Min ( 1 + Max(Break case, No Break case) for all k in range of [1, j] )
     T[i][j] = 1 + Min (
                       Max (T[i-1][k-1], T[i][j-k] // 1 <= k <= j;
                       );
+
 }
 ```
 
