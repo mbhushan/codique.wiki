@@ -132,7 +132,7 @@ class KadaneResult {
 	}
 }
 ```
-- Time complexity of this algorithm is O(row*col*col)
+- Time complexity of this algorithm is O(row * col * col)
 - Space complexity of this algorithm is O(row)
  
 
