@@ -1,3 +1,33 @@
+#### (19). Text Justification.
+
+```
+Given a sequence of words, and a limit on the number of characters that can be 
+put in one line (line width). Put line breaks in the given sequence such that 
+the lines are printed neatly. Assume that the length of each word is smaller 
+than the line width.
+
+The extra spaces includes spaces put at the end of every line except the last one.  
+The problem is to minimize the following total cost.
+ Cost of a line = (Number of extra spaces in the line)^2
+ Total Cost = Sum of costs for all lines
+```
+
+```
+Text = "this is a cool problem to solve"
+width = 10
+
+Possible arrangement:
+this is    3 (extra space)
+a cool     4 (extra space)
+problem    3 (extra space)
+to solve   2 (extra space)
+
+Total cost = (3^2) + (4^2) + (3^2) + (2^2)
+           = 9 + 16 + 9 + 4
+           = 38
+```
+
+
 #### (18). Maximum size rectangle of all 1s.
 ```
 Given a 2D matrix of 0s and 1s, find maximum size rectangle of all 1s in this matrix.
