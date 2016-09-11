@@ -27,6 +27,42 @@ Total cost = (3^2) + (4^2) + (3^2) + (2^2)
            = 38
 ```
 
+```
+Formula:
+
+M[i] = M[j] + C[j+1][i]
+
+C[][] is the cost matrix below.
+M[] is the min cost array.
+Indices keeps track of the split indices.
+```
+
+|  | this | is | a | cool | problem | to | solve |  |
+|----------|---------|-------|----|------|---------|-----|-------|---------------|
+|  | 0 | 1 | 2 | 3 | 4 | 5 | 6 |  |
+| 0 | 36 | 9 | 1 | inf | inf | inf | inf |  |
+| 1 |  | 64 | 36 | 1 | inf | inf | inf |  |
+| 2 |  |  | 81 | 16 | inf | inf | inf |  |
+| 3 |  |  |  | 36 | inf | inf | inf |  |
+| 4 |  |  |  |  | 9 | 0 | inf |  |
+| 5 |  |  |  |  |  | 64 | 4 |  |
+| 6 |  |  |  |  |  |  | 25 |  |
+|  |  |  |  |  |  |  |  |  |
+| Width | 10 |  |  |  |  |  |  |  |
+|  |  |  |  |  |  |  |  |  |
+|  | 0 | 1 | 2 | 3 | 4 | 5 | 6 |  |
+| Min Cost | 36 | 9 | 1 | 25 | 34 | 25 | 38 | <- final cost |
+|  |  |  |  |  |  |  |  |  |
+| Indices | 0 | 0 | 2 | 2 | 4 | 4 | 5 |  |
+|  |  |  |  |  |  |  |  |  |
+| 0-1 | this | is |  |  |  |  |  |  |
+| 2-3 | a | cool |  |  |  |  |  |  |
+| 4-4 | Problem |  |  |  |  |  |  |  |
+| 5-6 | to | Solve |  |  |  |  |  |  |
+
+- Time Complexity: O(n^2)
+- Space Complexity: O(n^2)
+
 
 #### (18). Maximum size rectangle of all 1s.
 ```
