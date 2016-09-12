@@ -7,3 +7,6 @@ output from  a given run  of your  program should  have the  same
 length, and  the last  line is  to be  no longer  than the  other
 lines.
 ```
+
+##### Code.
+[Text Justification](https://github.com/mbhushan/codique/tree/master/prj_TextJustification/src/main/java/com/textj)
