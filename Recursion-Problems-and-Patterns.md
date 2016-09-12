@@ -66,6 +66,93 @@ Examples:
 "00", 0 -> ["0+0", "0-0", "0*0"]
 "3456237490", 9191 -> []
 ```
+
+```
+	public void findExpression(String digits, int target) {
+		char [] chArr = digits.toCharArray();
+		int [] nums = new int[chArr.length];
+		
+		for (int i=0; i<chArr.length; i++) {
+			nums[i] = Character.getNumericValue(chArr[i]);
+		}
+		
+		List<ArrayList<Integer>> combo = validCombinations(nums);
+		System.out.println("combo: " + combo.toString());
+		for (List<Integer> list : combo) {
+			int index = 0;
+			Stack<Integer> stack = new Stack<Integer>();
+			int size = list.size();
+			for (int i = 0; i < size; i++) {
+				stack.push(list.get(i));
+			}
+			String[] buff = new String[stack.size()-1];
+			String[] operators = { "*", "+", "-" };
+			System.out.println("list data: " + list.toString());
+			System.out.println("stack: " + stack.toString());
+			expression(stack, index, target, operators, buff);
+		}
+	}
+	
+	public void expression(Stack<Integer> stack, int index, int target, String [] operators, String [] buff) {
+		//System.out.println("stack: " + stack.toString());
+		if (stack.size() == 1 && stack.peek() == target) {
+			System.out.println(Arrays.toString(buff));
+			return;
+		}
+		
+		if (index == buff.length) {
+			return;
+		}
+		
+		if (stack.size() < 2) {
+			return;
+		}
+		
+		for (int i=0; i<operators.length; i++) {
+			int x = stack.pop();
+			int y = stack.pop();
+			int ans = evaluate(x, y, operators[i]);
+			//if (ans <= target) {
+				stack.push(ans);
+				buff[index] = operators[i];
+				expression(stack, index+1, target, operators, buff);
+				stack.pop();
+				
+			//}
+			stack.push(y);
+			stack.push(x);
+		}
+		
+		
+	}
+	
+	private int evaluate(int x, int y, String operator) {
+		if (operator.equals("*")) {
+			return x*y;
+		} else if (operator.equals("+")) {
+			return x+y;
+		} else if (operator.equals("-")) {
+			return y-x;
+		}
+		//log error condition.
+		return 0;
+	}
+```
+```
+ao.findExpression("105", 5);
+
+Output:
+combo: [[1, 0, 5], [1, 5], [10, 5]]
+list data: [1, 0, 5]
+stack: [1, 0, 5]
+[+, *]
+list data: [1, 5]
+stack: [1, 5]
+[*]
+list data: [10, 5]
+stack: [10, 5]
+[-]
+```
 #### (19). Minimum number of swaps required for arranging pairs adjacent to each other.
 ```
 There are n-pairs and therefore 2n people. everyone has one unique number ranging from 1 to 2n.     
