@@ -7,6 +7,8 @@
 how to pick items from this set to maximize sum of value of items such that sum of weights 
 is less than or equal to maximum allowed weight.
 ```
+
+[Knapsack 0/1 - Top down](https://github.com/mbhushan/codique/blob/master/Rec_Knapsack01/src/Knapsack01.java)
 ```
 Example:
 int [] weights = {2, 2, 4, 5};
@@ -65,6 +67,24 @@ Examples:
 "105", 5 -> ["1*0+5","10-5"]
 "00", 0 -> ["0+0", "0-0", "0*0"]
 "3456237490", 9191 -> []
+```
+
+[Add Operators](https://github.com/mbhushan/codique/blob/master/Rec_AddOperators/src/AddOperators.java)
+```
+INPUT/OUTPUT:
+
+ao.findExpression("105", 5);
+
+combo: [[1, 0, 5], [1, 5], [10, 5]]
+list data: [1, 0, 5]
+stack: [1, 0, 5]
+[+, *]
+list data: [1, 5]
+stack: [1, 5]
+[*]
+list data: [10, 5]
+stack: [10, 5]
+[-]
 ```
 
 ```
@@ -138,21 +158,7 @@ Examples:
 		return 0;
 	}
 ```
-```
-ao.findExpression("105", 5);
 
-Output:
-combo: [[1, 0, 5], [1, 5], [10, 5]]
-list data: [1, 0, 5]
-stack: [1, 0, 5]
-[+, *]
-list data: [1, 5]
-stack: [1, 5]
-[*]
-list data: [10, 5]
-stack: [10, 5]
-[-]
-```
 #### (19). Minimum number of swaps required for arranging pairs adjacent to each other.
 ```
 There are n-pairs and therefore 2n people. everyone has one unique number ranging from 1 to 2n.     
