@@ -7,9 +7,14 @@ can jump at max as much as value at position in array.
 
 ```
 Input:
-Values [] = {2, 3, 1, 1, 2, 4, 2, 0, 1, 1}
+A [] = {2, 3, 1, 1, 2, 4, 2, 0, 1, 1}
 
 Formula:
+// i goes from 0 to A.len-1;
+// j goes from i+1 to A.len-1;
+if (A[i] + i >= j) {
+    jump[j] = max (jump[j], 1 + jump[i])
+}
 
 public int minJumps(int [] A) {
 		
