@@ -1,5 +1,58 @@
 ### RECURSION - The Divine Force!!
 
+#### (23). Coin Changing Problem.
+```
+Given a total and coins of certain denominations with infinite supply, how many minimum 
+number of coins would it take to form this total.
+```
+
+```
+Example:
+int[] coins = { 1, 2, 3 };
+int target = 5;
+
+Result:
+[1, 1, 1, 1, 1]
+[1, 1, 1, 2]
+[1, 1, 3]
+[1, 2, 2]
+[2, 3]
+
+```
+##### Code.
+```
+	public void coinChange(int[] coins, int target) {
+		int index = 0;
+		List<Integer> changes = new ArrayList<Integer>();
+		int sum = 0;
+		coinChange(coins, index, target, sum, changes);
+	}
+
+	private void coinChange(int[] coins, int i, int target, int sum,
+			List<Integer> changes) {
+		if (target == sum) {
+			System.out.println(changes.toString());
+			return;
+		}
+
+		if (sum > target) {
+			return;
+		}
+
+		if (i >= coins.length) {
+			return;
+		}
+
+		changes.add(coins[i]);
+		sum += coins[i];
+		coinChange(coins, i, target, sum, changes);
+		sum -= coins[i];
+		changes.remove(changes.size() - 1);
+
+		coinChange(coins, i + 1, target, sum, changes);
+	}
+```
+
 #### (22). Word Break Problem.
 
 ```
