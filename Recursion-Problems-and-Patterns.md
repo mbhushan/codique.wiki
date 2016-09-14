@@ -16,7 +16,7 @@ Result:
 [1, 1, 1, 2]
 [1, 1, 3]
 [1, 2, 2]
-[2, 3]
+[2, 3] <- Answer (two coins of denomination 2 and 3)
 
 ```
 ##### Code.
