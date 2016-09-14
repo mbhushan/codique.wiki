@@ -1,3 +1,11 @@
+#### (21). Word Break Problem.
+
+```
+Given a string and a dictionary, return true if string can be split into multiple 
+words such that each word is in dictionary. If not return false
+
+```
+
 #### (20). Minimum Jump To Reach End.
 
 ```
@@ -65,6 +73,8 @@ public int minJumps(int [] A) {
 |                   |   |   |   |     |     |     |     |     |     |         |
 | Max Jump (i=6)    | 0 | 1 | 1 | 2   | 2   | 3   | 3   | 4   | 4   | 4 (ans) |
 | Actual Jump (i=6) | 0 | 0 | 0 | 1   | 1   | 4   | 4   | 5   | 5   | 5       |
+
+I7, I8 and I9 doesnt change the state, so those iterations are not mentioned above.
 
 - Time Complexity: O(n^2)
 - Space Complexity: O(n)
