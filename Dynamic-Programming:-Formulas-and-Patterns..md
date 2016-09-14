@@ -50,7 +50,7 @@ int start = 0;
 | 6          | m    |    |    |      |      |      |      | F  | T(6) |     |
 | 7          | e    |    |    |      |      |      |      |    | F    |     |
 |            |      |    |    |      |      |      |      |    |      |     |
-| dictionary | this | is | me | it   | in   | my   | i    | hi | his  | sis |
+| dictionary -> | this | is | me | it   | in   | my   | i    | hi | his  | sis |
 
 ##### Code for DP.
 ```
