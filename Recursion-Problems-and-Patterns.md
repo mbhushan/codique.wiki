@@ -1,5 +1,52 @@
 ### RECURSION - The Divine Force!!
 
+#### (22). Word Break Problem.
+
+```
+Given a string and a dictionary, return true if string can be split into multiple 
+words such that each word is in dictionary. If not return false.
+
+String input = "thisissentence";
+dict = {"this", "is", "sentence", "sent", "ence"};
+
+Output:
+[this, is, sent, ence]
+[this, is, sentence]
+```
+
+```
+	public void wordBreak(String input) {
+		List<String> result = new ArrayList<String>();
+		wordBreak(input, 0, new StringBuffer(), result);
+	}
+	
+	private void wordBreak(String text, int index, StringBuffer sb, List<String> result) {
+		if (index >= text.length()) {
+			int count = 0;
+			for (String st: result) {
+				count += st.length();
+			}
+			if (count >= text.length()) {
+				System.out.println(result);
+			}
+			return;
+		}
+		
+		int len = text.length();
+		for (int i=index; i<len; i++) {
+			char ch = text.charAt(i);
+			sb.append(ch);
+			if (dict.contains(sb.toString())) {
+				result.add(sb.toString());
+				wordBreak(text, i+1, new StringBuffer(), result);
+				result.remove(result.size()-1);
+			} 
+			
+		}
+	}
+```
+
+
 #### (21). Knapsack top down.
 
 ```
