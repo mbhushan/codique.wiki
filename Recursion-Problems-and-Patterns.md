@@ -3,7 +3,13 @@
 #### (24). String Pattern Matching.
 
 ```
-"Given a pattern and a string input - find if the string follows the same pattern and return 0 or 1.
+PART-1
+"Given a pattern and a string - find if the string follows the same pattern 
+Eg: Pattern : [a b b a], String : cat dog dog cat “
+
+PART-2
+"Given a pattern and a string input - find if the string follows the same 
+pattern and return 0 or 1.
 Examples:
 1) Pattern : "abba", input: "redblueredblue" should return true.
 2) Pattern: "aaaa", input: "asdasdasdasd" should return true.
@@ -87,6 +93,8 @@ Examples:
 		return sb.toString();
 	}
 
+//PART-1 "Given a pattern and a string - find if the string follows the same 
+//pattern Eg: Pattern : [a b b a], String : cat dog dog cat “
 	public boolean matchPattern(String[] strArr, String pattern) {
 		if (strArr == null || pattern == null) {
 			return false;
