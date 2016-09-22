@@ -1,17 +1,33 @@
 #### File System Implementation with basic commands.
 ```
-Write a basic file system and implement the commands ls, pwd, mkdir, create, rm, cd, cat, mv. This was done on my own computer, in the interview room, with a 1.5 hour time limit.  
+Write a basic file system and implement the commands ls, pwd, mkdir, create, rm, cd, cat, mv.  
+```
+
 http://www-inst.eecs.berkeley.edu/~cs61c/fa07/proj/Project1.html
+
+
+##### Background
 ```
+Most of you have had experience working with the UNIX operating system. UNIX provides a 
+tree-structured file system and operations for navigating around it. In this project, you 
+will work with a command interpreter, implementing commands that create and delete nodes 
+in a tree that loosely simulates a UNIX directory. (An actual UNIX file system is organized 
+somewhat  differently; see The UNIX Programming Environment, by Brian Kernighan and 
+Rob Pike (Prentice-Hall, 1984), for further information.)
 
-```
-Background
+The nodes in the tree represent text files and directory files. A directory file contains 
+zero or more text files and zero or more directory files. A text file contains characters, 
+and corresponds to a leaf in the tree. (An empty directory also corresponds to a leaf.) 
+Each file has a name, a sequence of alphanumeric espace characters. The root of the tree 
+represents the root directory in the file system. The working directory is also a directory 
+in the file system; the cd command (for "change directory") lets the user move the working 
+directory up and down in the tree.
 
-Most of you have had experience working with the UNIX operating system. UNIX provides a tree-structured file system and operations for navigating around it. In this project, you will work with a command interpreter, implementing commands that create and delete nodes in a tree that loosely simulates a UNIX directory. (An actual UNIX file system is organized somewhat differently; see The UNIX Programming Environment, by Brian Kernighan and Rob Pike (Prentice-Hall, 1984), for further information.)
-
-The nodes in the tree represent text files and directory files. A directory file contains zero or more text files and zero or more directory files. A text file contains characters, and corresponds to a leaf in the tree. (An empty directory also corresponds to a leaf.) Each file has a name, a sequence of alphanumeric espace characters. The root of the tree represents the root directory in the file system. The working directory is also a directory in the file system; the cd command (for "change directory") lets the user move the working directory up and down in the tree.
-
-The commands to be supported by the interpreter are described in the table below. They are simpler than their counterparts in the UNIX shell: as noted above, there are only two kinds of files; no command options (normally specified using "–") are allowed; all arguments refer to files in the working directory except as specified in the table; and there is no special handling of "/" within file names.
+The commands to be supported by the interpreter are described in the table below. They are 
+simpler than their counterparts in the UNIX shell: as noted above, there are only two kinds 
+of files; no command options (normally specified using "–") are allowed; all arguments refer 
+to files in the working directory except as specified in the table; and there is no special 
+handling of "/" within file names.
 
 command 
 
