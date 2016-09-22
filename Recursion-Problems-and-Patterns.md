@@ -1,5 +1,45 @@
 ### RECURSION - The Divine Force!!
 
+#### (26). Coin Change problem.
+```
+Given a set of possible change, such as {1, 5, 10, 25}, and an amount such as 13, 
+return all possible ways you can give change back to someone.
+
+Output:
+[1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1]
+[1, 1, 1, 1, 1, 1, 1, 1, 5]
+[1, 1, 1, 5, 5]
+[1, 1, 1, 10]
+
+```
+```
+	public void change(int [] coins, int amount) {
+		int index = 0;
+		List<Integer> result = new ArrayList<Integer>();
+		change(coins, amount, index, result);
+	}
+	
+	private void change(int [] coins, int amount, int index, List<Integer> result) {
+		if (amount == 0) {
+			System.out.println(result);
+			return;
+		}
+		
+		if (amount < 0) {
+			return;
+		}
+		
+		if (index == coins.length) {
+			return;
+		}
+		
+		result.add(coins[index]);
+		change(coins, amount - coins[index], index, result);
+		result.remove(result.size()-1);
+		change(coins, amount, index+1, result);
+	}
+```
+
 #### (25). Boggle (Find all possible words in a board of characters)
 
 ```
