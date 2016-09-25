@@ -28,6 +28,33 @@ if (isPalindrome(S[i...j]) {
 | 3 | x |   |   |   | 0 | 1       |
 | 4 | b |   |   |   |   | 0       |
 
+```
+	public int palindromicPartition(char [] input) {
+		int size = input.length;
+
+		int [][] T = new int[size][size];
+
+		for (int i=0; i<size; i++) {
+			Arrays.fill(T[i], Integer.MAX_VALUE);
+			T[i][i] = 0;
+		}
+		
+		for (int len=1; len<=size; len++) {
+			for (int i=0; i<size-len+1; i++) {
+				int j = i + len - 1;
+				if (isPalindrome(input, i, j)) {
+					T[i][j] = 0;
+					continue;
+				}
+				int val = Integer.MAX_VALUE;
+				for (int k=i+1; k<=j; k++) {
+					val = Math.min(val, 1 + (T[i][k-1] + T[k][j]));
+				}
+				T[i][j] = val;
+			}
+		}
+```
+[Palindrome Partition] (https://github.com/mbhushan/injava/blob/master/DP_PalindromicPartition/src/PalindromicPartition.java)
 - Time Complexity: O(n^3)
 - Space Complexity: O(n^2)
 
