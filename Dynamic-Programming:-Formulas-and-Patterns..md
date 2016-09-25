@@ -25,6 +25,8 @@ T[i][j] = Max {
 | 2         | 0 | 3 | 5 | 5 | 8 | 8 | 8 | 8        |
 | 3         | 0 | 3 | 5 | 5 | 8 | 8 | 8 | 10 (ans) |
 
+[Buy Sell - K Transaction](https://github.com/mbhushan/injava/blob/master/DP_BuySellStockKTransaction/src/BuySellStock.java)   
+
 - Time Complexity: O(n^2)
 - Space Complexity: O(n^2)
 
