@@ -1,4 +1,4 @@
-#### (26). Best Time to Buy Sell stock.
+#### (29). Best Time to Buy Sell stock.
 
 ```
 Say you have an array for which the ith element is the price of a given stock on day i.
@@ -8,6 +8,25 @@ Note:
 You may not engage in multiple transactions at the same time 
 (ie, you must sell the stock before you buy again).
 ```
+
+#### (28). Buy Sell Stock - III
+```
+Say you have an array for which the ith element is the price of a given stock 
+on day i.
+
+Design an algorithm to find the maximum profit. You may complete at most 
+two transactions.
+
+Note:
+A transaction is a buy & a sell. You may not engage in multiple transactions 
+at the same time (ie, you must sell the stock before you buy again).
+```
+
+[Buy Sell - 2 Transaction](https://github.com/mbhushan/injava/blob/master/DP_BuySellStockKTransaction/src/BuySellStock.java)     
+
+- Time Complexity: O(n^2)
+- Space Complexity: O(n)
+
 #### (27). Buy Sell Stock - II
 ```
 Say you have an array for which the ith element is the price of a given stock on day i.
