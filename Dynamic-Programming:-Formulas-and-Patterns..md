@@ -9,6 +9,15 @@ You may not engage in multiple transactions at the same time
 (ie, you must sell the stock before you buy again).
 ```
 
+```
+Formula:
+
+T[i][j] = Max {
+                T[i][j-1], //not transacting on day j
+                price[j] - price[m] for m = 0...j-1;
+};
+```
+
 #### (28). Buy Sell Stock - III
 ```
 Say you have an array for which the ith element is the price of a given stock 
