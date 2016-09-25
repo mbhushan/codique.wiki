@@ -1,3 +1,38 @@
+#### (24). Palindrome Partition.
+
+```
+Given a string s, partition s such that every substring of the partition is a palindrome.
+
+Return the minimum cuts needed for a palindrome partitioning of s.
+
+For example, given s = "aab",
+Return 1 since the palindrome partitioning ["aa","b"] could be produced using 1 cut.
+```
+
+```
+Formula:
+
+if (isPalindrome(S[i...j]) {
+    T[i][j] = 0;
+} else {
+    T[i][j] = Min (T[i][k] + T[k+1][j]) //for i <= k < j
+}
+```
+
+|   |   | 0 | 1 | 2 | 3 | 4       |
+|---|---|---|---|---|---|---------|
+|   |   | a | x | y | x | b       |
+| 0 | a | 0 | 1 | 2 | 1 | 2 (ans) |
+| 1 | x |   | 0 | 1 | 0 | 1       |
+| 2 | y |   |   | 0 | 1 | 2       |
+| 3 | x |   |   |   | 0 | 1       |
+| 4 | b |   |   |   |   | 0       |
+
+- Time Complexity: O(n^3)
+- Space Complexity: O(n^2)
+
+
+
 #### (22). Minimum Cost Path.
 
 ```
