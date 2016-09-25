@@ -46,9 +46,42 @@ if (A[i] < A[j]) {
 | seq ->  | 4  | 6  | 8  |    |          |    |    |
 | index   | 0  | 1  | 4  |    |          |    |    |
 
-[Max Sum Subsequence](https://github.com/mbhushan/injava/blob/master/DP_MaximumSumSubsequence/src/MaxSumSubsequence.java)
-Time Complexity: O(n^2)
-Space Complexity: O(n)
+```
+public int maxSumSubsequence(int [] A) {
+		if (A == null) {
+			return -1;
+		}
+		if (A.length < 1) {
+			return -1;
+		}
+		int len = A.length;
+		int [] T = new int[len];
+		
+		for (int i = 0; i < T.length; i++) {
+                       T[i] = A[i];
+                }
+		
+		for(int i=1; i<len; i++) {
+			for (int j=0; j<i; j++) {
+				if (A[j] < A[i]) {
+					T[i] = Math.max(T[i], T[j] + A[i]);
+				}
+			}
+		}
+		
+		int max = Integer.MIN_VALUE;
+		for (Integer x: T) {
+			if (x > max) {
+				max = x;
+			}
+		}
+		return  max;
+	}
+```
+[Max Sum Subsequence](https://github.com/mbhushan/injava/blob/master/DP_MaximumSumSubsequence/src/MaxSumSubsequence.java)   
+
+- Time Complexity: O(n^2)
+- Space Complexity: O(n)
 
 #### (24). Palindrome Partition.
 
