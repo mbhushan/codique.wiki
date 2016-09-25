@@ -14,7 +14,7 @@ Formula:
 
 T[i][j] = Max {
                 T[i][j-1], //not transacting on day j
-                price[j] - price[m] for m = 0...j-1;
+                T[i-1][m] + price[j] - price[m] for m = 0...j-1;
 };
 ```
 
