@@ -1,5 +1,52 @@
 ### RECURSION - The Divine Force!!
 
+#### (27). String Interleaving.
+```
+Given three strings A, B and C. Write a function that checks whether C is 
+an interleaving of A and B. C is said to be interleaving A and B, if it 
+contains all characters of A and B and order of all characters in individual 
+strings is preserved.
+```
+```
+	public boolean isInterleaved(String A, String B, String C) {
+		if (A == null && B == null && C == null) {
+			return true;
+		}
+		if (A.length() + B.length() != C.length()) {
+			return false;
+		}
+		int i = 0, j = 0, index = 0;
+		return isInterleaved(A.toCharArray(), B.toCharArray(), C.toCharArray(),
+				i, j, index);
+	}
+
+	private boolean isInterleaved(char[] A, char[] B, char[] C, int i, int j,
+			int index) {
+		if (i == A.length && j == B.length && index == C.length) {
+			return true;
+		}
+
+		boolean flag1 = false;
+		boolean flag2 = false;
+		if ((i < A.length) && (A[i] == C[index])) {
+			flag1 = isInterleaved(A, B, C, i + 1, j, index + 1);
+		}  
+		if ((j < B.length) && (B[j] == C[index])) {
+			flag2 = isInterleaved(A, B, C, i, j + 1, index + 1);
+		}
+
+		return flag1 || flag2;
+	}
+```
+
+```
+isInterleaved("XXY", "XXZ", "XXZXXXY"); //false
+isInterleaved("XY", "WZ", "WZXY"); //true
+isInterleaved("XY", "X", "XXY"); //true
+isInterleaved("YX", "X", "XXY"); //false
+isInterleaved("XXY", "XXZ", "XXXXZY"); //true
+```
+
 #### (26). Coin Change problem.
 ```
 Given a set of possible change, such as {1, 5, 10, 25}, and an amount such as 13, 
