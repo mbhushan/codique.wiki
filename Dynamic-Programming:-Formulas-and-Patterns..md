@@ -45,6 +45,8 @@ if (M[i][j] == 0) {
 |       | 1 | 2 | 2 | 3 (ans) | 1 |
 |       | 0 | 0 | 0 | 0       | 0 |
 
+[Max Subsquare Matrix](https://github.com/mbhushan/injava/blob/master/DP_MaxSubsquareMatrix/src/MaxSubsquareMatrix.java)   
+
 - Time Complexity: O(row*col)
 - Space Complexity: O(row*col)
 
