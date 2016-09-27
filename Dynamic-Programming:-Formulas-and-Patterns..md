@@ -37,6 +37,8 @@ for (int len=2; len<=size; len++) {
 | 2     | 1    |       |       | (1,0) | (2,1)  |        |
 | 3     | 2    |       |       |       | (2,0)  |        |    
 
+[Gold Pot Strategy](https://github.com/mbhushan/injava/blob/master/DP_NPotGold/src/NPotGold.java)
+
 - Time Complexity: O(n^2)
 - Space Complexity: O(n^2)
 
