@@ -28,6 +28,11 @@ return 15 (sum of 3, 5 and 7).
 | Inclusive | 4 | 4 | 5 | 8 | 8 | 9 |
 | Exclusive | 0 | 4 | 4 | 5 | 8 | 8 |
 
+```
+Max Sum = max(inclusive, exclusive)
+        = max(9, 8)
+        = 9
+```
 - Time Complexity: O(n)
 - Space Complexity: O(1)
 
