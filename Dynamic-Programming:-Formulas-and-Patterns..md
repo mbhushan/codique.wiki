@@ -8,7 +8,7 @@ Implement wildcard pattern matching with support for '?' and '*'.
 The matching should cover the entire input string (not partial).
 
 The function prototype should be:
-bool isMatch(const char *s, const char *p)
+boolean isMatch(String string, String pattern)
 
 Some examples:
 isMatch("aa","a") → false
