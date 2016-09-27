@@ -22,6 +22,11 @@ return 15 (sum of 3, 5 and 7).
 		return Math.max(incl, excl);
 	}
 ```
+| Index     | 0 | 1 | 2 | 3 | 4 | 5 |
+|-----------|---|---|---|---|---|---|
+| values    | 4 | 1 | 1 | 4 | 2 | 1 |
+| Inclusive | 4 | 4 | 5 | 8 | 8 | 9 |
+| Exclusive | 0 | 4 | 4 | 5 | 8 | 8 |
 
 - Time Complexity: O(n)
 - Space Complexity: O(1)
