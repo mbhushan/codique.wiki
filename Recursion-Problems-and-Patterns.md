@@ -1,5 +1,33 @@
 ### RECURSION - The Divine Force!!
 
+#### (28). Maximum Sum Non-Adjacent Numbers.
+
+```
+Given an array of positive numbers, find the maximum sum of a subsequence 
+with the constraint that no 2 numbers in the sequence should be adjacent in 
+the array. So 3 2 7 10 should return 13 (sum of 3 and 10) or 3 2 5 10 7 should 
+return 15 (sum of 3, 5 and 7).
+```
+
+```
+public Integer  maxSumNonAdj(int[] A) {
+		if (A == null || A.length < 1) {
+			return null; 
+		}
+		int index = 0;
+		return maxSumNonAdj(A, index);
+	}
+
+	private int maxSumNonAdj(int[] A, int index) {
+		if (index >= A.length) {
+			return 0;
+		}
+
+		return Math.max(A[index] + maxSumNonAdj(A, index + 2),
+				maxSumNonAdj(A, index + 1));
+	}
+```
+
 #### (27). String Interleaving.
 ```
 Given three strings A, B and C. Write a function that checks whether C is 
